@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_strings.dart';
+import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/widgets/app_button.dart';
@@ -54,10 +55,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _finishOnboarding() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => const _PlaceholderHomeScreen(),
-      ),
+    Navigator.pushReplacementNamed(
+      context,
+      AppRoutes.login,
     );
   }
 
@@ -116,13 +116,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             color: AppColors.primary,
                           ),
                         ),
+
                         const SizedBox(height: 48),
+
                         Text(
                           page.title,
                           textAlign: TextAlign.center,
                           style: AppTextStyles.heading1,
                         ),
+
                         const SizedBox(height: 16),
+
                         Text(
                           page.description,
                           textAlign: TextAlign.center,
@@ -161,7 +165,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             const SizedBox(height: 28),
 
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              padding: const EdgeInsets.fromLTRB(
+                24,
+                0,
+                24,
+                24,
+              ),
               child: AppButton(
                 text: isLastPage
                     ? AppStrings.getStarted
@@ -189,23 +198,4 @@ class _OnboardingData {
     required this.title,
     required this.description,
   });
-}
-
-class _PlaceholderHomeScreen extends StatelessWidget {
-  const _PlaceholderHomeScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(AppStrings.appName),
-      ),
-      body: const Center(
-        child: Text(
-          'Home Screen\nComing from Member 3',
-          textAlign: TextAlign.center,
-        ),
-      ),
-    );
-  }
 }

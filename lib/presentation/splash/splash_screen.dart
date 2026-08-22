@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_strings.dart';
+import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   /// Duration for which the splash screen is displayed.
@@ -34,7 +34,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
-    // Animation controller for the logo entrance animation.
+    // Logo entrance animation.
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
@@ -47,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _animationController.forward();
 
-    // Start splash navigation timer.
+    // Start splash timer.
     _startSplashTimer();
   }
 
@@ -55,10 +55,10 @@ class _SplashScreenState extends State<SplashScreen>
     _splashTimer = Timer(widget.splashDuration, () {
       if (!mounted) return;
 
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => const OnboardingScreen(),
-        ),
+      // Use the centralized application route.
+      Navigator.pushReplacementNamed(
+        context,
+        AppRoutes.onboarding,
       );
     });
   }
@@ -87,7 +87,7 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // AgriMitra Logo Container
+                  // AgriMitra Logo
                   Container(
                     width: 120,
                     height: 120,
